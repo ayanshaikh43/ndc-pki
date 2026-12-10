@@ -1,0 +1,52 @@
+# install dependencies 
+sudo apt install linux-image-amd64 linux-headers-amd64
+
+#then reboot system
+sudo reboot &&exit
+
+sudo apt-get install -y iptables automake ca-certificates gcc libc6-dev libnet-cidr-lite-perl libtext-csv-xs-perl libxtables-dev linux-headers-$(uname -r) make pkg-config unzip wget xz-utils
+
+cd /tmp
+# copy file "xtables-addons-3.26.tar.xz" 
+
+ 
+tar xf xtables-addons-3.26.tar.xz
+cd xtables-addons-3.26
+./configure
+sudo make
+sudo make install
+
+# chck file  "xtables-addons"
+ sudo ls -l /usr/local/libexec/
+ 
+ sudo mkdir /usr/share/xt_geoip
+ 
+ sudo /usr/local/libexec/xtables-addons/xt_geoip_build -D /
+ 
+ unzip GeoLite2-Country-CSV_20191112.zip
+ 
+ sudo mkdir xtables
+ cd xtables
+ 
+ sudo /usr/local/libexec/xtables-addons/xt_geoip_dl
+ 
+ sudo /usr/local/libexec/xtables-addons/xt_geoip_build -D /usr/share/xt_geoip/ *.csv
+ 
+ sudo depmod -a
+ 
+ sudo iptables -m geoip -h
+ 
+ 
+ sudo apt install hping3 -y
+ 
+ #one window 
+ sudo journalctl -f
+ 
+ second window
+ sudo iptables -A INPUT -m geoip --src-cc CN -j LOG --log-level debug --log-prefix "<<| TRAFFIC FROM CHINA | >> "
+ sudo iptables -L
+ 
+ sudo iptables -A INPUT -m geoip --src-cc CN -j DROP
+ 
+ #ping from chines ip 
+ sudo hping3 -i lo -c 3 -S -p 80 -a 223.5.5.5 127.0.0.1

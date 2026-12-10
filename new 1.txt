@@ -1,0 +1,55 @@
+-----------------ndc--------------------------------
+
+firewall configuration spi
+pfsence
+
+tcpdump install capture packet 
+
+nagios 
+nagios reverse proxy 
+ncpa nagios win 10 agent, debian agent 
+
+
+fail2ban
+suricata  -- > nfqueue
+
+
+squid proxy 
+squid proxy iptable  xtable
+
+
+
+snort installation 
+snort on windows capture packets 
+
+
+win10(local) --> win server --> debian(private) conction setup vpn network 
+openvpn win 10 install --> linux debian 
+ipsec strongswan 
+
+elastic search 
+elastic search  query
+elastic search  logtash 
+kibana
+
+wazuh installation 
+wazuh archive 
+wazuh agent debian 
+wazuh agent windows 
+wazuh file monitering on win agent
+
+
+-----------------pki--------------------------------
+XCA CERTIFICATE rootca --> subca --> user
+XCA CERTIFICATE rootca --> subca --> user on debian 
+ 
+xca email certificate 
+apache2 --> tls certificate 
+
+
+
+ 
+
+
+
+

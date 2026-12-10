@@ -1,0 +1,47 @@
+ndc pki 
+
+tcpdump install capture packet 
+snort on windows capture packets 
+firewall configuration spi
+nagios 
+ciper text encryption 
+nagios reverse proxy 
+ncpa nagios win 10 agent, debian agent 
+pfsence
+openvpn win 10 install --> linux debian 
+fail2ban
+elastic search 
+squid proxy 
+XCA CERTIFICATE rootca --> subca --> user
+elastic search  query
+elastic search  logtash 
+kibana
+squid proxy iptable  xtable
+
+apache2 --> tls certificate 
+
+snort installation 
+
+win10(local) --> win server --> debian(private) conction setup vpn network 
+
+
+wazuh installation 
+
+xca rootca subca user on debian 
+wazuh archive 
+
+wazuh agent debian 
+
+suricata  -- > nfqueue
+
+xca email certificate 
+
+wazuh agent windows 
+
+ipsec strongswan 
+
+wazuh file monitering on win agent 
+
+
+
+error snort download
