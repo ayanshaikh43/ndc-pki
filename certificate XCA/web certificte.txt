@@ -1,0 +1,28 @@
+
+create certificate --> tls_server
+
+sudo mkdir -p /etc/apache2/ssl
+
+sudo cp server.pem /etc/apache2/ssl/
+sudo cp key.pem /etc/apache2/ssl/
+
+sudo chmod 600 /etc/apache2/ssl/key.pem
+
+sudo a2enmod ssl
+
+sudo nano /etc/apache2/sites-available/default-ssl.conf
+add line -->serverName <wesite name>
+chenge line add cert and key file path
+
+
+sudo apache2ctl configtest
+
+sudo systemctl restart apache2
+
+configure static dns file windows 
+notepad --> adminstrator
+C:\Windows\System32\drivers\etc\hosts
+
+add --> ip <webname>
+
+also add certificate rootca and subca
