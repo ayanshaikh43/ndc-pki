@@ -1,0 +1,55 @@
+attach disks
+attach disk 
+--> sudo mkfs /dev/sdb
+--> sudo mount /dev/sdb <folder-name>
+
+copy paste image -- view --- delete 
+
+create image file 
+--> dd if=/dev/sdb of=pendrive.img
+
+claculate hash value
+--> sha256sum /dev/sdb
+--> sha256sum pendrive.img
+
+------------forensic using tool ------------
+collect data using bulk_extractor
+--> sudo bulk_extractor pendrive.img -o forensic1
+
+collect data using (only photoes)
+--> sudo photorec image.img
+
+collect data using foremost (specific file)
+--> sudo foremost -i pendrive.img -t jpeg -o foremost
+
+
+---------manual forensic------------
+
+find hex value of image 
+
+--> apt install hexedit
+--> hexedit pendrive.img
+
+CTR+S -- SEARCH -- ffd8 && ffd9
+
+ffd8 jpeg starting vlaue
+ffd9 jpeg ending value
+
+size = ffd9(hex value) - ffd8(hex value) + 1(bit)
+
+--> sudo dd if=pendrive.img of=demo1.jpeg skip$((16#<starting value>)) bs count=$((16#<size>))
+
+--> sudo dd if=pendrive.img of=demo1.jpeg bs=1 skip=$((16#1200)) count=$((16#4500 - 16#1200 + 2))
+
+create bash file 
+START=1200
+END=4500
+
+START_DEC=$((16#$START))
+END_DEC=$((16#$END))
+
+SIZE=$((END_DEC - START_DEC + 2))
+
+sudo dd if=pendrive.img of=demo1.jpeg bs=1 skip=$START_DEC count=$SIZE status=progress
+
+
